@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Seblework</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon">S.</div>
+
+                <div>
+                    <h2>Seblework<span>.</span></h2>
+                    <p>Portfolio Admin</p>
+                </div>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#overview" class="nav-link active">
+                    Overview
+                </a>
+
+                <a href="#projects" class="nav-link">
+                    My Projects
+                </a>
+
+                <a href="#messages" class="nav-link">
+                    Messages
+                </a>
+
+            </nav>
+
+            <button type="button" id="logout-button" class="logout-button">
+                Log Out
+            </button>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN DASHBOARD
+        ========================== -->
+
+        <main class="dashboard-main">
+
+            <!-- Header -->
+
+            <header class="dashboard-header">
+
+                <div>
+
+                    <p class="welcome-label">
+                        ADMINISTRATION
+                    </p>
+
+                    <h1>My Dashboard</h1>
+
+                    <p class="header-description">
+                        Welcome back! Here's what's happening with my portfolio.
+                    </p>
+
+                </div>
+
+                <div class="admin-avatar">
+                    S
+                </div>
+
+            </header>
+
+
+            <!-- =========================
+                 OVERVIEW
+            ========================== -->
+
+            <section id="overview" class="dashboard-section">
+
+                <h2 class="section-heading">
+                    Overview
+                </h2>
+
+                <div class="stats-grid">
+
+                    <!-- Total Projects -->
+
+                    <article class="stat-card">
+
+                        <span class="stat-icon">✿</span>
+
+                        <p>Total Projects</p>
+
+                        <h3 id="total-projects">--</h3>
+
+                    </article>
+
+
+                    <!-- Published Projects -->
+
+                    <article class="stat-card">
+
+                        <span class="stat-icon">♡</span>
+
+                        <p>Published Projects</p>
+
+                        <h3 id="published-projects">--</h3>
+
+                    </article>
+
+
+                    <!-- Total Messages -->
+
+                    <article class="stat-card">
+
+                        <span class="stat-icon">✉</span>
+
+                        <p>Total Messages</p>
+
+                        <h3 id="total-messages">--</h3>
+
+                    </article>
+
+
+                    <!-- Unread Messages -->
+
+                    <article class="stat-card">
+
+                        <span class="stat-icon">♥</span>
+
+                        <p>Unread Messages</p>
+
+                        <h3 id="unread-messages">--</h3>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 PROJECT MANAGEMENT
+            ========================== -->
+
+            <section id="projects" class="dashboard-section">
+
+                <div class="section-title-row project-heading-row">
+
+                    <div>
+
+                        <h2 class="section-heading">
+                            My Projects
+                        </h2>
+
+                        <p class="section-description">
+                            Manage portfolio projects and publication status.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="add-project-button"
+                        class="add-project-button"
+                    >
+                        + Add New Project
+                    </button>
+
+                </div>
+
+
+                <!-- Project Form -->
+
+                <div
+                    id="project-form-container"
+                    class="project-form-container"
+                    hidden
+                >
+
+                    <h3 id="project-form-title">
+                        Add New Project
+                    </h3>
+
+
+                    <form id="project-form">
+
+                        <div class="project-form-grid">
+
+
+                            <!-- Project Title -->
+
+                            <div class="project-input-group">
+
+                                <label for="project-title">
+                                    Project Title *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="project-title"
+                                    placeholder="Enter project title"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- Project Status -->
+
+                            <div class="project-input-group">
+
+                                <label for="project-status">
+                                    Project Status
+                                </label>
+
+                                <select id="project-status">
+
+                                    <option value="In Progress">
+                                        In Progress
+                                    </option>
+
+                                    <option value="Completed">
+                                        Completed
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Description -->
+
+                            <div class="project-input-group full-width">
+
+                                <label for="project-description">
+                                    Project Description *
+                                </label>
+
+                                <textarea
+                                    id="project-description"
+                                    rows="4"
+                                    placeholder="Describe your project..."
+                                    required
+                                ></textarea>
+
+                            </div>
+
+
+                            <!-- Technologies -->
+
+                            <div class="project-input-group full-width">
+
+                                <label for="project-technologies">
+                                    Technologies Used
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="project-technologies"
+                                    placeholder="HTML, CSS, JavaScript, Node.js"
+                                >
+
+                                <small>
+                                    Separate technologies with commas.
+                                </small>
+
+                            </div>
+
+
+                            <!-- Image URL -->
+
+                            <div class="project-input-group full-width">
+
+                                <label for="project-image">
+                                    Project Image URL
+                                </label>
+
+                                <input
+                                    type="url"
+                                    id="project-image"
+                                    placeholder="https://example.com/image.jpg"
+                                >
+
+                            </div>
+
+
+                            <!-- GitHub URL -->
+
+                            <div class="project-input-group">
+
+                                <label for="project-github">
+                                    GitHub Repository URL
+                                </label>
+
+                                <input
+                                    type="url"
+                                    id="project-github"
+                                    placeholder="https://github.com/username/project"
+                                >
+
+                            </div>
+
+
+                            <!-- Live URL -->
+
+                            <div class="project-input-group">
+
+                                <label for="project-live">
+                                    Live Project URL
+                                </label>
+
+                                <input
+                                    type="url"
+                                    id="project-live"
+                                    placeholder="https://example.com"
+                                >
+
+                            </div>
+
+
+                            <!-- Display Order -->
+
+                            <div class="project-input-group">
+
+                                <label for="project-sort-order">
+                                    Display Order
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="project-sort-order"
+                                    value="0"
+                                    min="0"
+                                >
+
+                            </div>
+
+
+                            <!-- Publish Checkbox -->
+
+                            <div class="project-input-group publish-option">
+
+                                <label for="project-published">
+
+                                    <input
+                                        type="checkbox"
+                                        id="project-published"
+                                    >
+
+                                    Publish this project
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Form Feedback -->
+
+                        <p
+                            id="project-form-status"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+
+                        <!-- Form Buttons -->
+
+                        <div class="project-form-actions">
+
+                            <button
+                                type="submit"
+                                id="save-project-button"
+                            >
+                                Save Project
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancel-project-button"
+                            >
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Projects List -->
+
+                <div
+                    id="projects-list"
+                    class="dashboard-list"
+                >
+
+                    <p class="loading-message">
+                        Loading projects...
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 CONTACT MESSAGES
+            ========================== -->
+
+            <section id="messages" class="dashboard-section">
+
+                <div class="section-title-row">
+
+                    <div>
+
+                        <h2 class="section-heading">
+                            Contact Messages
+                        </h2>
+
+                        <p class="section-description">
+                            Messages received through my portfolio.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Messages List -->
+
+                <div
+                    id="messages-list"
+                    class="dashboard-list"
+                >
+
+                    <p class="loading-message">
+                        Loading messages...
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Dashboard JavaScript -->
+
+    <script src="js/adminDashboard.js"></script>
+
+</body>
+
+</html>
