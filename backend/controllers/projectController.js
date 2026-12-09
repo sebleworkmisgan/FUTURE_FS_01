@@ -1,5 +1,5 @@
 
-const Project = require("../models/Project");
+const Project = require("../models/project");
 const mongoose = require("mongoose");
 
 // GET: Publicly available projects
