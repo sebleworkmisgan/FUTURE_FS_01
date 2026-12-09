@@ -6,7 +6,7 @@
    POST /api/contact  -> { message: "..." }
 ========================================= */
 
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL = "https://future-fs-01-portfolio-backend.onrender.com";
 function apiUrl(path) {
     return `${API_BASE_URL}${path}`;
 }
