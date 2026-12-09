@@ -1,5 +1,5 @@
 
-const Contact = require("../models/Contact");
+const Contact = require("../models/contact");
 
 // Submit a contact message
 const createContact = async (req, res) => {
