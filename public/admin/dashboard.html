@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Seblework</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div>
+                    <h2>Seblework<span>.</span></h2>
+                    <p>Portfolio Admin</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Admin navigation">
+                <a href="dashboard.html" class="nav-link active">Overview</a>
+                <a href="projects.html" class="nav-link">My Projects</a>
+                <a href="messages.html" class="nav-link">Messages</a>
+                <a href="profile.html" class="nav-link">Profile</a>
+            </nav>
+
+            <button type="button" id="logout-button" class="logout-button">Log Out</button>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+            <header class="dashboard-header">
+                <div>
+                    <p class="welcome-label">ADMINISTRATION</p>
+                    <h1>My Dashboard</h1>
+                    <p class="header-description">Welcome back! Here's what's happening with your portfolio.</p>
+                </div>
+
+                <div class="header-tools">
+                    <div class="notify-wrap">
+                        <button type="button" id="notify-button" class="notify-button"
+                                aria-haspopup="true" aria-expanded="false" aria-label="Notifications">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.7 21a2 2 0 0 1-3.4 0"></path>
+                            </svg>
+                            <span id="notify-badge" class="notify-badge" hidden>0</span>
+                        </button>
+
+                        <div id="notify-panel" class="notify-panel" hidden>
+                            <h4>New messages</h4>
+                            <div id="notify-list"><p class="notify-empty">Loading...</p></div>
+                            <a href="messages.html#inbox" class="notify-footer">View all messages →</a>
+                        </div>
+                    </div>
+
+                    <a href="profile.html" class="profile-chip" title="Edit profile">
+                        <span class="profile-avatar" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path>
+                            </svg>
+                        </span>
+                        <span id="profile-chip-name">Admin</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- OVERVIEW -->
+            <section id="overview" class="dashboard-section">
+                <h2 class="section-heading">Overview</h2>
+
+                <div class="stats-grid">
+                    <article class="stat-card"><p>Total Projects</p><h3 id="total-projects">--</h3></article>
+                    <article class="stat-card"><p>Published Projects</p><h3 id="published-projects">--</h3></article>
+                    <article class="stat-card"><p>Inbox Messages</p><h3 id="total-messages">--</h3></article>
+                    <article class="stat-card"><p>Unread Messages</p><h3 id="unread-messages">--</h3></article>
+                </div>
+            </section>
+
+            <!-- RECENT PROJECTS (newest four) -->
+            <section id="projects" class="dashboard-section">
+                <div class="section-title-row project-heading-row">
+                    <div>
+                        <h2 class="section-heading">Recent Projects</h2>
+                        <p class="section-description">Your four newest projects. Use the menu beside a title to edit or delete.</p>
+                    </div>
+
+                    <div class="section-actions">
+                        <a href="projects.html" class="btn btn-ghost">View all projects →</a>
+                        <button type="button" id="add-project-button" class="btn btn-primary">Add New Project</button>
+                    </div>
+                </div>
+
+                <div id="projects-list" class="dashboard-list">
+                    <p class="loading-message">Loading projects...</p>
+                </div>
+            </section>
+
+            <!-- UNREAD MESSAGES (shown first) -->
+            <section id="messages" class="dashboard-section">
+                <div class="section-title-row">
+                    <div>
+                        <h2 class="section-heading">Unread Messages <span id="unread-count-pill" class="count-pill" hidden>0</span></h2>
+                        <p class="section-description">New messages that need your attention.</p>
+                    </div>
+
+                    <a href="messages.html#inbox" class="btn btn-ghost">View all messages →</a>
+                </div>
+
+                <div id="unread-list" class="dashboard-list">
+                    <p class="loading-message">Loading messages...</p>
+                </div>
+            </section>
+
+            <!-- MOST RECENT MESSAGES -->
+            <section id="recent" class="dashboard-section">
+                <div class="section-title-row">
+                    <div>
+                        <h2 class="section-heading">Most Recent Messages</h2>
+                        <p class="section-description">The latest messages in your inbox.</p>
+                    </div>
+                </div>
+
+                <div id="recent-list" class="dashboard-list">
+                    <p class="loading-message">Loading messages...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
