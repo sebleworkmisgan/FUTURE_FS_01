@@ -23,11 +23,11 @@ public/              The website
 
 ## Run
 
-1. Copy `.env.example` to `.env` and fill it in.
-2. `npm install`
-3. `npm run setup-db` (first time only: adds your starter projects)
-4. `npm start`
-5. Website: http://localhost:5000  Admin: http://localhost:5000/admin
+
+1. `npm install`
+2. `npm run setup-db` (first time only: adds your starter projects)
+3. `npm start`
+4. Website: http://localhost:5000  Admin: http://localhost:5000/admin
 
 ## Admin features
 
